@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lifeboat">
+<rect width="64" height="64" rx="13" fill="#0e2233"/>
+<path d="M10 37h44l-8 14H18z" fill="#eef2f3"/>
+<rect x="15" y="21" width="11" height="13" fill="#eef2f3"/>
+<rect x="28" y="25" width="8" height="9" fill="#b5431d"/>
+<rect x="38" y="19" width="12" height="15" fill="#eef2f3"/>
+<rect x="28" y="12" width="8" height="6" fill="#b5431d"/>
+</svg>

@@ -1,0 +1,26 @@
+﻿Record no.,Title,Vital grade,Holding site,Media,Copy site,Backup every (days),Recovery target (h),Last verified,Owner,Contact,Extent (m)
+HB-001,Board minutes 1998–2012,1,Seongnam A,Paper,Osong,,12,2026-11-18,Records office,031-000-0001,4.2
+HB-002,Staff personnel cards,1,Seongnam A,Paper,SeongnamA,,48,2026-02-10,HR,031-000-0002,6.0
+HB-003,Budget basis papers 2005–2025,1,Seongnam B,Paper,,,,2024-06-30,,,9.5
+HB-004,EDMS transfer package,1,Server room,Electronic,Daejeon Archive,30,,2025-12-01,IT,031-000-0004,0.4
+HB-005,Institutional history and reorganisation,2,Seongnam B,Paper,,,72,2026-09-12,Records office,031-000-0001,1.8
+HB-006,Major project contracts (originals),1,Seongnam C,Paper,,,24,2026-11-30,Contracts,031-000-0006,3.1
+HB-007,Promotional video masters,2,Media room,Audiovisual,Daejeon Archive,,96,2023-10-05,Communications,031-000-0007,0.2
+HB-008,Audit reports 2010–2025,1,Seongnam C,Paper,Seongnam C,,24,2026-08-20,Audit,,5.4
+HB-009,Preservation photo negatives,2,Vault,Photo,Vault,,,2025-04-11,Preservation,031-000-0009,0.8
+HB-010,Retired staff payroll ledgers,3,Seongnam A,Paper,,,,2025-01-15,,,2.0
+HB-011,Civil petition registers 2018–2024,3,Seongnam B,Paper,,,,,Petitions,031-000-0011,3.8
+HB-012,Facility drawings and safety inspections,2,Seongnam C,Paper,,,72,2026-10-02,,031-000-0012,2.6
+HB-013,Records transfer register,2,Server room,Electronic,Daejeon Archive,7,48,2026-11-05,Records office,031-000-0001,0.1
+HB-014,Committee verbatim minutes,1,Seongnam A,Paper,Osong,,,2026-06-01,Operations,031-000-0014,4.0
+HB-015,Statutes and regulations file,2,Seongnam B,Paper,Seongnam B,,72,2026-09-30,Legal,031-000-0015,1.2
+HB-016,Agency system backup files,1,Server room,Electronic,,,,2026-02-01,IT,,2.4
+HB-017,International exchange records 2001–2019,3,Seongnam C,Paper,,,,2024-03-03,,,1.6
+HB-018,Disaster drill records,2,Seongnam A,Paper,Seongnam A,,72,2026-11-20,Safety,,0.9
+HB-025,Web records harvest package,2,Server room,Electronic,,,,2025-03-14,IT,031-000-0004,0.2
+HB-019,Long-term electronic migration results,1,Server room,Electronic,Daejeon Archive,1,8,2026-11-28,IT,031-000-0004,0.3
+HB-00 6,Major project contracts (duplicate),1,Seongnam C,Paper,,,24,2026-11-30,Contracts,031-000-0006,3.1
+HB-021,Publications file,3,Seongnam B,Paper,,,,2026-05-05,Library,031-000-0021,2.2
+HB-022,Personnel appointment registers,핵심,Seongnam A,Paper,Osong,,24,2026-11-25,HR,031-000-0002,1.1
+HB-023,Budget execution vouchers 2020–2025,2,Seongnam C,Paper,Osong,,72,2026-12-20,Finance,031-000-0023,3.3
+HB-024,Agency white paper drafts and photos,2,Seongnam B,Paper,,,72,2026-10-10,Planning,031-000-0024,1.4

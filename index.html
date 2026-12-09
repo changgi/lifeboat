@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lifeboat — 재해가 와도 남는 기록</title>
+<meta name="description" content="기록물 대장(필수등급·보관위치·복제본·백업주기·복구목표·최근점검)을 붙여넣으면 재해 뒤에 남는 기록과 먼저 잃는 기록을 여덟 신호로 가려 복구 순서와 보고 문장을 만듭니다. 대장은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/lifeboat/">
+<meta name="theme-color" content="#0e2233">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lifeboat">
+<meta property="og:title" content="재해가 와도 남는 기록">
+<meta property="og:description" content="필수 기록물 여덟 신호 — 필수 지정·이중 보관·분리·복구 목표·점검·매체·담당·대장. 대장은 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/lifeboat/">
+<meta property="og:image" content="https://changgi.github.io/lifeboat/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lifeboat 화면 — 필수 기록물의 복구 시간 축과 생존 지도">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lifeboat — 재해가 와도 남는 기록">
+<meta name="twitter:description" content="어느 기록이 먼저 사라지고, 무엇을 먼저 꺼내야 하나. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/lifeboat/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #b5431d; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">대장 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Lifeboat 홈">
+      <span class="brand__mark" aria-hidden="true">LB</span>
+      <span class="brand__name"><b>Lifeboat</b><span>필수기록물 복구 판정</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">대장</a>
+      <a href="#scorecard">판정</a>
+      <a href="#map">생존 지도</a>
+      <a href="#order">복구 순서</a>
+      <a href="#report">보고서</a>
+      <a href="#method">규칙</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Vital records, one list</p>
+      <h1 id="hero-title">재해가 와도<br>남는 기록</h1>
+      <p class="lede">기록물 대장을 그대로 넣으면 필수 기록물마다 여덟 신호 — 필수 지정, 이중 보관, 분리 거리, 복구 목표, 점검 주기, 매체 위험, 담당과 연락, 대장 정합 — 를 견주어 어느 기록이 먼저 사라지는지 가려냅니다. 복구 순서를 세우고, 대장은 저장하지도 전송하지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-urgent" type="button">바로 판정하기</button>
+        <a class="btn ghost" href="#input">내 대장 넣기</a>
+        <a class="btn ghost" href="#method">판정 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>8</b><span>판정 신호</span></li>
+        <li><b>96</b><span>시간 축</span></li>
+        <li><b>100</b><span>점 만점</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 기록물 대장 판정 요약">
+      <div class="specimen__head">
+        <b>표본 · 한빛기록원 성남분원</b>
+        <span>기록물 25건 · 필수 21건</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">D</span>
+          <span class="specimen__num">66.6</span>
+          <span class="specimen__unit">/ 100<br>보호 5건</span>
+        </div>
+        <ul class="axis-mini" aria-label="여덟 신호 가운데 넷">
+          <li data-on="0"><i></i>이중 보관</li>
+          <li data-on="0"><i></i>분리 보관</li>
+          <li data-on="0"><i></i>복구 목표</li>
+          <li data-on="0"><i></i>매체 위험</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>번호</th><th>등급</th><th>복구</th></tr></thead>
+          <tbody>
+            <tr><td>HB-003</td><td>1</td><td>—</td></tr>
+            <tr><td>HB-016</td><td>1</td><td>—</td></tr>
+            <tr><td>HB-002</td><td>1</td><td>48h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>복제 없음 <b>8</b></span><span>같은 곳 <b>5</b></span><span>RTO 없음 <b>6</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 대장</p>
+      <h2 id="input-title">기록물 대장을 그대로 넣으세요</h2>
+      <p class="sec__lede">한 행이 기록물 한 건입니다. 머리글 이름으로 열을 찾으므로 순서는 상관없습니다. 등급·위치·복제본·백업주기·복구목표·최근점검이 판정의 뼈대이고, 담당·연락처와 규모는 복구 순서와 시간 계산에 쓰입니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>기록물 대장</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain"><span>대장 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-urgent-2" type="button">표본 — 방비 없는 대장</button>
+        <button class="btn small ghost" id="sample-ready" type="button">표본 — 방비된 대장</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">판정하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">기록물 대장</label>
+      <textarea id="doc-text" cols="120" rows="12" spellcheck="false"></textarea>
+      <div class="toolbar toolbar--after">
+        <label class="field" for="rto-select"><span>1등급 복구 목표</span></label>
+        <select class="text-input" id="rto-select">
+          <option value="12">12시간 안에</option>
+          <option value="24" selected>24시간 안에</option>
+          <option value="48">48시간 안에</option>
+        </select>
+        <label class="field" for="check-select"><span>점검 기준</span></label>
+        <select class="text-input" id="check-select">
+          <option value="180">180일</option>
+          <option value="365" selected>365일</option>
+          <option value="730">730일</option>
+        </select>
+      </div>
+      <p class="hint" id="input-hint">머리글 <code>기록물번호, 명칭, 필수등급, 보관위치, 매체, 복제본위치, 백업주기(일), 복구목표(시간), 최근점검, 담당, 연락처, 규모(m)</code> — 등급은 1·2·3 또는 핵심·중요·일반입니다. 복제본위치가 비면 이중 보관 없음으로 셉니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 판정</p>
+      <h2 id="score-title">어느 기록부터 잃는가</h2>
+      <p class="sec__lede">점수는 여덟 신호의 합입니다. 점수와 별도로, 이 대장만으로는 알 수 없는 것(실제 서고 구조와 소방 설비, 복제본의 물리적 매체 상태, 직원이 실제로 대응할 수 있는 시간)을 늘 함께 적습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>재해 대비 정합 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+        <ul class="vc-kpis lb-kpis">
+          <li><b id="k-critical">—</b><span>필수</span></li>
+          <li><b id="k-protected">—</b><span>보호</span></li>
+          <li><b id="k-nocopy">—</b><span>복제 없음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="map" class="sec" aria-labelledby="map-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 생존 지도</p>
+      <h2 id="map-title">한 곳이 잃으면 둘 다 잃는가</h2>
+      <p class="sec__lede">위치는 원본을 세는 자리이고, 복제본은 다른 위치에 있을 때만 살아남습니다. 왼쪽 표는 위치마다 무엇을 가지고 있는지, 오른쪽 축은 필수 기록물이 몇 시간 안에 돌아와야 하는지 보여 줍니다.</p>
+    </div>
+
+    <div class="map-grid">
+      <div class="panel">
+        <div class="panel__head"><h3>보관 지도</h3><span class="panel__note" id="map-note">—</span></div>
+        <div class="table-scroll">
+          <table class="grid grid--tight" id="site-table">
+            <thead><tr><th>위치</th><th>원본</th><th>필수</th><th>1등급</th><th>복제본</th><th>판정</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="hint" id="map-hint">—</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>복구 시간 축</h3><span class="panel__note" id="timeline-note">—</span></div>
+        <div class="lb-axis" id="timeline" aria-label="복구 목표 시간 분포"></div>
+        <ul class="legend">
+          <li data-k="safe"><i></i>다른 곳에 복제</li>
+          <li data-k="risky"><i></i>복제 없음·같은 곳</li>
+          <li data-k="none"><i></i>복구 목표 없음</li>
+        </ul>
+        <p class="hint" id="timeline-hint">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order" class="sec sec--alt" aria-labelledby="order-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 복구 순서</p>
+      <h2 id="order-title">불이 꺼진 뒤 누구부터</h2>
+      <p class="sec__lede">1등급이면서 복제본이 없고 복구 목표도 없는 기록이 맨 앞에 섭니다. 아래 표는 대장 순서가 아니라 재해 당일의 순서입니다.</p>
+    </div>
+
+    <div class="fixes" id="fix-cards"></div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>복구 대기열</h3><span class="panel__note" id="order-note">—</span></div>
+      <div class="table-scroll">
+        <table class="grid grid--tight" id="queue-table">
+          <thead><tr><th>순서</th><th>번호</th><th>명칭</th><th>등급</th><th>복구 목표</th><th>복제본</th><th>점검</th><th>상태</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(기록물 수·1등급 복구 목표·점검 기준·규칙 버전)을 함께 적습니다. 이 보고서는 기록물의 내용을 평가하지 않고, 재해 당일 확인할 자리만 남깁니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec sec--alt" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 규칙</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>등급이 먼저다</h3>
+        <p>1등급은 기관의 존립과 권리를 증명하는 기록, 2등급은 업무 재개에 필요한 기록입니다. 등급이 비어 있거나 알아볼 수 없으면 그 기록은 보호 대상으로 세지 못하고, 그 사실을 필수 지정 신호에서 감점합니다. 모든 기록을 필수라고 적은 대장은 아무것도 고르지 않은 대장입니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>같은 건물은 복제가 아니다</h3>
+        <p>복제본이 원본과 같은 위치(공백·표기만 다른 같은 곳)에 있으면 이중 보관으로 세지 않습니다. 1등급은 복구 목표 24시간, 2등급은 72시간을 기본으로 보고, 점검은 1등급 180일·보통 365일을 넘으면 감점합니다. 이 값들은 법령이 아니라 이 도구가 정한 실무 기준이며 화면에서 바꿀 수 있습니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>대장은 남지 않는다</h3>
+        <p>붙여넣은 대장은 브라우저 안에서만 읽고, 판정이 끝나면 아무것도 저장하지 않습니다. 내려받는 보고서·CSV는 사용자가 직접 저장할 때만 만들어집니다. 표본은 모두 가상 기관의 가상 기록물이고, 담당자 이름과 연락처는 쓰지 않습니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e2233" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>이 도구는 서고의 소방·배관·전원 설비, 복제본의 물리적 상태, 실제 직원의 대응 시간을 보지 못합니다. 점수는 대장에 적힌 것만으로 계산한 값이며, 재해 대응 계획 자체를 대신하지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Lifeboat</strong>
+        <p>기록물 대장에서 필수 지정·이중 보관·분리·복구 목표·점검·매체·담당·정합을 여덟 신호로 판정하고 복구 순서와 보고 문장을 만드는 정적 페이지입니다. 대장을 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/lifeboat">GitHub 저장소</a>
+        <a href="https://github.com/changgi/lifeboat/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/lifeboat/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 기준</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f8e7dd;color:#6f2f10">이 도구는 브라우저에서 대장을 셉니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>
